@@ -1,0 +1,22 @@
+# Du lieu rieng cua nguoi dung — tuyet doi khong dua len Git
+storage/*
+!storage/.gitkeep
+.env
+.env.*
+!.env.example
+
+# File runtime / log / khoa
+*.log
+*.pid
+*token*.txt
+*room-key*
+*cookie*.txt
+*cookie*.json
+accounts.json
+vault.json
+bridge/
+
+# Build / dependencies
+node_modules/
+dist/
+coverage/

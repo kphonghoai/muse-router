@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muse Station — Admin Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="board-shell" id="board-shell">
+      <aside class="board-sidebar" aria-label="Điều hướng chính">
+        <div class="brand-header">
+          <div class="brand-mark" aria-hidden="true">MS</div>
+          <div class="brand-meta">
+            <div class="brand-title">Muse Station</div>
+            <div class="brand-subtitle">Local OpenAI Router</div>
+          </div>
+        </div>
+
+        <nav class="board-nav" id="board-nav" aria-label="Trang quản trị">
+          <a class="nav-item" data-route="#/" href="#/">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a class="nav-item" data-route="#/accounts" href="#/accounts">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Account Pool</span>
+          </a>
+          <a class="nav-item" data-route="#/proxies" href="#/proxies">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Proxy</span>
+          </a>
+          <a class="nav-item" data-route="#/test-log" href="#/test-log">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Nhật ký Test</span>
+          </a>
+          <a class="nav-item" data-route="#/jobs" href="#/jobs">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Job Video</span>
+          </a>
+          <a class="nav-item" data-route="#/batch" href="#/batch">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Tạo hàng loạt</span>
+          </a>
+          <a class="nav-item" data-route="#/vault" href="#/vault">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Kho tài khoản</span>
+          </a>
+          <a class="nav-item" data-route="#/intake" href="#/intake">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label">Thêm nick mới</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="station-health-pill" id="station-health-pill">
+            <span class="status-dot status-dot--muted" aria-hidden="true"></span>
+            <span class="station-health-text">Đang kiểm tra trạm...</span>
+          </div>
+          <div class="station-endpoint-hint mono">127.0.0.1:18610</div>
+        </div>
+      </aside>
+
+      <div class="board-workspace">
+        <header class="board-topbar">
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <span class="topbar-route mono" id="topbar-route">#/</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="badge badge--muted" id="topbar-cdp-badge">Chrome CDP</span>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm theme-toggle-btn"
+              id="theme-toggle-btn"
+              data-action="toggle-theme"
+              aria-pressed="false"
+            >
+              ☀ Sáng
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="global-refresh-btn">
+              Làm mới
+            </button>
+          </div>
+        </header>
+
+        <main class="board-main" id="app-view" aria-live="polite">
+          <section class="panel panel--loading">
+            <p class="muted-text">Đang tải dữ liệu Muse Station...</p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>
