@@ -424,7 +424,7 @@ export function renderAccountPoolTableHtml(options: AccountPoolTableRenderOption
         '<thead><tr>' +
         '<th>Tài khoản &amp; Cookie</th>' +
         '<th>Trạng thái / Keep-alive</th>' +
-        '<th>Vòng quay LRU</th>' +
+        '<th>Vòng quay LRU / Quota</th>' +
         '<th class="numeric-col">Request / OK / Lỗi</th>' +
         '<th>Proxy</th>' +
         '<th class="numeric-col">Kiểm tra &amp; Thao tác</th>' +
@@ -489,6 +489,8 @@ export function renderAccountPoolTableHtml(options: AccountPoolTableRenderOption
               '<td>' +
               `<div><span class="badge ${lruBadgeClass}" data-lru-badge="${safeId}">${lruBadgeText}</span></div>` +
               `<div class="table-subtext mono">Dùng cuối: ${lruLastUsed}</div>` +
+              `<div class="table-subtext">Quota: ${account.quota?.weeklyUsedPercent !== null && account.quota?.weeklyUsedPercent !== undefined ? `${account.quota.weeklyUsedPercent}% đã dùng${account.quota.plan ? ` · ${escapeSafeText(account.quota.plan)}` : ''}` : 'chưa đọc được'}</div>` +
+              (account.vmCooldownUntil ? `<div class="table-subtext">VM nghỉ tới ${escapeSafeText(account.vmCooldownUntil)}</div>` : '') +
               lruReasonHtml +
               '</td>' +
               '<td class="numeric-col tabular-nums">' +

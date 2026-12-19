@@ -68,7 +68,7 @@ export interface BatchWorkerSlotState {
 }
 
 /** Execution toolbar actions rendered on the `Tạo hàng loạt` screen. */
-export type BatchEngineControlAction = 'start' | 'pause' | 'stop' | 'retry';
+export type BatchEngineControlAction = 'start' | 'pause' | 'stop' | 'retry' | 'merge';
 
 /** Initial account payload hydrated from `GET /admin/api/accounts` for the batch screen. */
 export interface LoadedBatchPageData {
@@ -158,6 +158,8 @@ function mapActionToEngineControl(action: string | null): BatchEngineControlActi
       return 'stop';
     case 'batch-retry':
       return 'retry';
+    case 'batch-merge':
+      return 'merge';
     default:
       return null;
   }
@@ -342,6 +344,7 @@ export function triggerBatchEngineControl(
     pause: 'tạm dừng hàng đợi',
     stop: 'dừng hàng đợi',
     retry: 'thử lại tác vụ lỗi',
+    merge: 'ghép clip thành 1 MP4',
   };
 
   return {
@@ -539,6 +542,8 @@ export function renderBatchPageHtml(state: BatchPageState): string {
     '<button type="button" class="btn btn--sm" data-action="batch-pause">Tạm dừng</button>' +
     '<button type="button" class="btn btn--danger btn--sm" data-action="batch-stop">Dừng</button>' +
     '<button type="button" class="btn btn--sm" data-action="batch-retry">Thử lại</button>' +
+    '<button type="button" class="btn btn--primary btn--sm" data-action="batch-merge">Ghép clip 1 chạm</button>' +
+    '<a class="btn btn--sm" href="/admin/api/batch/export.csv" download>Xuất CSV</a>' +
     `<button type="button" class="btn btn--sm" data-action="refresh-batch-accounts"${refreshDisabledAttr}>${refreshLabel}</button>` +
     '</div>' +
     '</div>' +

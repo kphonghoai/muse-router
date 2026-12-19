@@ -114,6 +114,14 @@ export interface MaskedAccountItem {
   readonly proxyId: string;
   readonly plan: string | null;
   readonly tokenCredit: number | null;
+  readonly quota?: {
+    readonly plan: string | null;
+    readonly weeklyUsedPercent: number | null;
+    readonly weeklyResetAt: string | null;
+    readonly extraTokensLeft: string | null;
+    readonly checkedAt: string;
+  } | null;
+  readonly vmCooldownUntil?: string | null;
   readonly stats: {
     readonly requestCount: number;
     readonly successCount: number;
@@ -1201,6 +1209,9 @@ export class AdminApiClient {
   }
   batchControl(action: 'pause' | 'stop' | 'retry'): Promise<BatchStateResponse> {
     return this.requestJson<BatchStateResponse>('POST', `/admin/api/batch/${action}`, {});
+  }
+  mergeBatch(): Promise<{ merged: string; clips: number }> {
+    return this.requestJson('POST', '/admin/api/batch/merge', {});
   }
 
   /** Enqueues a GUI auto-relogin job for `id` (`POST /admin/api/accounts/:id/relogin`). */

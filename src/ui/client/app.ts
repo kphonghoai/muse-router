@@ -1951,7 +1951,7 @@ export class AdminDashboardApp {
 
   private batchPollTimer: ReturnType<typeof setInterval> | null = null;
 
-  private async handleBatchEngineControl(action: 'start' | 'pause' | 'stop' | 'retry'): Promise<void> {
+  private async handleBatchEngineControl(action: 'start' | 'pause' | 'stop' | 'retry' | 'merge'): Promise<void> {
     if (this.batchPageState === null) return;
     const st = this.batchPageState;
     try {
@@ -1972,6 +1972,13 @@ export class AdminDashboardApp {
           durationSeconds,
           language: st.format.language,
         });
+      } else if (action === 'merge') {
+        const merged = await this.apiClient.mergeBatch();
+        if (this.batchPageState !== null) {
+          this.batchPageState = { ...this.batchPageState, engineNotice: `Đã ghép ${merged.clips} clip: ${merged.merged}`, engineNoticeAction: action };
+          this.paintBatchPage();
+        }
+        return;
       } else {
         run = await this.apiClient.batchControl(action);
       }
