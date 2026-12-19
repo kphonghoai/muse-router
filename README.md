@@ -26,12 +26,21 @@ khoản, tạo ảnh/video hàng loạt, tự đăng nhập lại khi hết phi�
   https://protonvpn.com). Bật VPN **trước khi** đăng nhập Muse và giữ
   suốt quá trình dùng; múi giờ trình duyệt nên khớp vùng VPN.
 
-## Cài đặt
+## Cài đặt 1 chạm (dễ nhất, tự làm được)
 
-Cách nhanh nhất: làm theo bảng hướng dẫn từng bước trong
-[`BANG-HUONG-DAN-CAI-MUSE-ROUTER.md`](BANG-HUONG-DAN-CAI-MUSE-ROUTER.md)
-(bảng này viết để Muse của bạn tự đọc và tự cài giúp bạn).
-Chi tiết thêm: [`README-CAI-DAT.md`](README-CAI-DAT.md) và
+1. Bấm nút **Code** màu xanh ở đầu trang này → **Download ZIP**.
+2. Giải nén file vừa tải, mở thư mục vừa giải nén.
+3. **Windows:** bấm đúp file **`CAI-1-CHAM.bat`**.
+   **Linux/macOS:** chạy file **`cai-1-cham.sh`**.
+4. Trình cài tự kiểm tra Node.js, tự cài thư viện, tự mở trạm và
+   mở bảng điều khiển tại `http://127.0.0.1:18610`. Thiếu Node.js
+   hoặc lỗi mạng, nó báo rõ nguyên nhân và cách xử lý.
+5. Thêm tài khoản của chính bạn theo hướng dẫn ngay trên màn hình
+   trình cài (bật VPN trước, mỗi tài khoản một profile Chrome riêng,
+   nạp cookie trong bảng trạm, bấm **Test cookie** hiện "ok" là xong).
+
+Chi tiết từng bước: [`BANG-HUONG-DAN-CAI-MUSE-ROUTER.md`](BANG-HUONG-DAN-CAI-MUSE-ROUTER.md),
+[`README-CAI-DAT.md`](README-CAI-DAT.md) và
 [`CAI-DAT-CHO-MUSE.md`](CAI-DAT-CHO-MUSE.md).
 
 Tóm tắt bằng tay:
